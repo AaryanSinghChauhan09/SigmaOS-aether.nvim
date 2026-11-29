@@ -24,3 +24,7 @@ sigmaos-aether-nvim --help    # init | link <path> [name] | unlink <name> | list
 ## Commands
 
 `init | link <path> [name] | unlink <name> | list | status`
+
+## See Also
+
+- [SigmaOS-neovim](../SigmaOS-neovim/README.md) — Neovim configuration
