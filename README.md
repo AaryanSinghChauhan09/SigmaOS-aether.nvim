@@ -14,3 +14,13 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## Usage
+
+```bash
+sigmaos-aether-nvim --help    # init | link <path> [name] | unlink <name> | list | status
+```
+
+## Commands
+
+`init | link <path> [name] | unlink <name> | list | status`
