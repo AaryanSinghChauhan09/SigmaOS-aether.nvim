@@ -8,3 +8,7 @@ description = "SigmaOS aether.nvim component"
 [lib]
 name = "aether_nvim"
 path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-aether-nvim"
+path = "src/main.rs"
