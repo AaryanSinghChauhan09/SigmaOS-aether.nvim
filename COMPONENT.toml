@@ -1,10 +1,16 @@
 [component]
-name = "aether.nvim"
-id = "sigmaos-aether.nvim"
-kind = "component"
-license = "GPL-3.0-or-later"
+name = "SigmaOS-aether.nvim"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "Neovim aether plugin for SigmaOS"
+upstream = []
 
-[component.metadata]
-category = "sigmaos"
-branch = "main"
-docs = "github-wiki"
+[contract]
+provides = ["component"]
+depends_on = ["SigmaOS-system"]
+
+[maturity]
+status = "Implemented"
+test_evidence = "Compiles and passes AAA unit tests"
+next_milestone = "Hardware and runtime integration"

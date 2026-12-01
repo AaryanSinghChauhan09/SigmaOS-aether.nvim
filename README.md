@@ -371,3 +371,16 @@ Related SigmaOS **sigmaos** repositories:
 - [SigmaOS-app-env](../SigmaOS-app-env/README.md) — SigmaOS-app-env
 - [SigmaOS-archs](../SigmaOS-archs/README.md) — SigmaOS-archs
 - [SigmaOS-audio-tuner](../SigmaOS-audio-tuner/README.md) — SigmaOS-audio-tuner
+
+## SigmaOS Component CLI
+
+This repository also ships a Rust component (`src/`) that manages the
+plugin's installation state for SigmaOS:
+
+```bash
+cargo build
+sigmaos-aether-nvim --help    # init | link <path> [name] | unlink <name> | list | status
+```
+
+See `COMPONENT.toml` and `tools-sigmaos.sh` for component metadata and
+interconnect helpers.
