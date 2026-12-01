@@ -11,20 +11,20 @@ local M = {}
 local EXTERNAL_RELOAD_DELAY_MS = 1500
 local FS_EVENT_REARM_DELAY_MS = 50
 
--- External theme spec files written by theme generators (aether CLI, omarchy).
+-- External theme spec files written by theme generators (aether CLI, sigmaos).
 -- Each is a full lazy.nvim plugin spec returning `{ { "...aether.nvim", opts = {...} } }`.
 local AETHER_CLI_THEME_PATH = vim.fn.expand("~/.config/aether/theme/neovim.lua")
-local OMARCHY_THEME_PATHS = {
-  vim.fn.expand("~/.config/omarchy/current/theme/neovim.lua"),
-  vim.fn.expand("~/.local/state/omarchy/current/theme/neovim.lua"),
+local SIGMAOS_THEME_PATHS = {
+  vim.fn.expand("~/.config/sigmaos/current/theme/neovim.lua"),
+  vim.fn.expand("~/.local/state/sigmaos/current/theme/neovim.lua"),
 }
-local OMARCHY_THEME_PATH_SET = {}
-for _, path in ipairs(OMARCHY_THEME_PATHS) do
-  OMARCHY_THEME_PATH_SET[path] = true
+local SIGMAOS_THEME_PATH_SET = {}
+for _, path in ipairs(SIGMAOS_THEME_PATHS) do
+  SIGMAOS_THEME_PATH_SET[path] = true
 end
 
 local EXTERNAL_THEME_PATHS = { AETHER_CLI_THEME_PATH }
-for _, path in ipairs(OMARCHY_THEME_PATHS) do
+for _, path in ipairs(SIGMAOS_THEME_PATHS) do
   table.insert(EXTERNAL_THEME_PATHS, path)
 end
 
@@ -57,15 +57,15 @@ _G.__aether_hotreload_state = _G.__aether_hotreload_state or {
 }
 local state = _G.__aether_hotreload_state
 
---- Omarchy paths delegate to userland on change instead of applying opts.
+--- SigmaOS paths delegate to userland on change instead of applying opts.
 --- The user's LazyReload handler (e.g.
---- ~/.config/nvim/lua/plugins/omarchy-theme-hotreload.lua) is the right
+--- ~/.config/nvim/lua/plugins/sigmaos-theme-hotreload.lua) is the right
 --- place to drive colorscheme switching, lazy-aware plugin loading, etc.
 --- Aether's watcher just fires `User LazyReload` here as a notification.
 --- @param path string
 --- @return boolean
-local function is_omarchy_theme_path(path)
-  return OMARCHY_THEME_PATH_SET[path] == true
+local function is_sigmaos_theme_path(path)
+  return SIGMAOS_THEME_PATH_SET[path] == true
 end
 
 --- Hash an opts table by its inspected representation. Cheap enough to run
@@ -225,7 +225,7 @@ end
 
 --- Extract the colorscheme name from a parsed lazy plugin spec by scanning
 --- for a LazyVim entry with `opts.colorscheme = "X"`. Returns nil when no
---- such entry exists. This is how the omarchy file signals which scheme
+--- such entry exists. This is how the sigmaos file signals which scheme
 --- it wants nvim to be on.
 --- @param theme_spec table
 --- @return string|nil
@@ -369,13 +369,13 @@ end
 
 --- Dispatch an external-path change to the right handler.
 ---
---- For the omarchy file, prefer the file's aether-direct opts when its
---- first entry is aether (this is the omarchy "aether-themed" case):
---- apply them directly so the omarchy theme's bundled palette becomes
+--- For the sigmaos file, prefer the file's aether-direct opts when its
+--- first entry is aether (this is the sigmaos "aether-themed" case):
+--- apply them directly so the sigmaos theme's bundled palette becomes
 --- active. This matches the pre-refactor behavior the user relies on -
---- omarchy's neovim.lua IS the source of truth for aether colors.
+--- sigmaos's neovim.lua IS the source of truth for aether colors.
 --- Falls back to colorscheme delegation only when no aether-direct
---- entry is present (e.g. hackerman omarchy theme, where the first
+--- entry is present (e.g. hackerman sigmaos theme, where the first
 --- entry is bjarneo/hackerman.nvim and the LazyVim entry names
 --- "hackerman" as the colorscheme).
 ---
@@ -385,17 +385,17 @@ end
 --- colorscheme.
 --- @param path string Absolute path that changed
 local function on_external_path_changed(path)
-  local is_omarchy_path = is_omarchy_theme_path(path)
+  local is_sigmaos_path = is_sigmaos_theme_path(path)
   local opts = get_theme_opts_from_file(path)
   if opts then
-    if not is_omarchy_path and not is_aether_active() then
+    if not is_sigmaos_path and not is_aether_active() then
       return
     end
     reload_with_fresh_opts(path)
     return
   end
 
-  if is_omarchy_path then
+  if is_sigmaos_path then
     local name = get_colorscheme_from_file(path)
     if name then
       apply_colorscheme(name, path)
@@ -452,7 +452,7 @@ local function schedule_reload(path)
 
   state.pending_reload_timers[path] = vim.defer_fn(function()
     state.pending_reload_timers[path] = nil
-    -- No is_aether_active() gate: the omarchy path delegates to userland
+    -- No is_aether_active() gate: the sigmaos path delegates to userland
     -- via User LazyReload, which the user's handler is responsible for
     -- gating. The aether CLI path's apply-opts handler checks file shape
     -- and dedups via opts hash, so a no-op trigger is cheap.
@@ -518,7 +518,7 @@ end
 ---   1. Parent dir of a theme spec file - catches creation when the file
 ---      didn't exist at nvim startup, and the rename half of an atomic
 ---      write that left the file watcher pointed at a stale inode.
----   2. ~/.config/omarchy/ itself - catches `omarchy theme set <name>`
+---   2. ~/.config/sigmaos/ itself - catches `sigmaos theme set <name>`
 ---      retargeting the `current` symlink so the resolved theme spec
 ---      changes underneath us. inotify on the resolved path alone would
 ---      not fire for this.
@@ -591,17 +591,17 @@ local function group_paths_by_parent(paths)
 end
 
 --- For paths routed through a known current anchor (e.g.
---- ~/.config/omarchy/current or ~/.local/state/omarchy/current), return the
+--- ~/.config/sigmaos/current or ~/.local/state/sigmaos/current), return the
 --- anchor directories we must watch separately so retargeting is observed.
 --- @param paths string[]
 --- @return table<string, string[]> anchor_dir -> tracked_files
-local function group_omarchy_symlink_anchors(paths)
+local function group_sigmaos_symlink_anchors(paths)
   local grouped = {}
-  local marker = "/omarchy/current/"
+  local marker = "/sigmaos/current/"
   for _, path in ipairs(paths) do
     local marker_start = path:find(marker, 1, true)
     if marker_start then
-      local anchor = path:sub(1, marker_start + #"/omarchy" - 1)
+      local anchor = path:sub(1, marker_start + #"/sigmaos" - 1)
       grouped[anchor] = grouped[anchor] or {}
       table.insert(grouped[anchor], path)
     end
@@ -610,13 +610,13 @@ local function group_omarchy_symlink_anchors(paths)
 end
 
 --- Setup filesystem watchers for external theme spec files written by CLI
---- tools (aether, omarchy). BufWritePost only fires for in-editor writes, so
+--- tools (aether, sigmaos). BufWritePost only fires for in-editor writes, so
 --- we use libuv fs_event to catch out-of-process rewrites too. Three layers:
 ---   1. Per-file watcher for low-latency in-place edits.
 ---   2. Per-parent-dir watcher to catch file creation (file may not exist
 ---      at startup) and inode swaps from atomic writes.
----   3. Symlink-anchor watcher (e.g. ~/.config/omarchy/) to catch the
----      `current` symlink being retargeted by `omarchy theme set`.
+---   3. Symlink-anchor watcher (e.g. ~/.config/sigmaos/) to catch the
+---      `current` symlink being retargeted by `sigmaos theme set`.
 --- Stops any pre-existing watchers first so re-setup replaces rather than stacks.
 local function setup_external_config_watcher()
   for _, path in ipairs(EXTERNAL_THEME_PATHS) do
@@ -631,8 +631,8 @@ local function setup_external_config_watcher()
     start_fs_watch_dir(parent, paths_in_parent, basenames)
   end
 
-  for omarchy_dir, omarchy_paths in pairs(group_omarchy_symlink_anchors(EXTERNAL_THEME_PATHS)) do
-    start_fs_watch_dir(omarchy_dir, omarchy_paths, { "current" })
+  for sigmaos_dir, sigmaos_paths in pairs(group_sigmaos_symlink_anchors(EXTERNAL_THEME_PATHS)) do
+    start_fs_watch_dir(sigmaos_dir, sigmaos_paths, { "current" })
   end
 end
 
@@ -657,10 +657,10 @@ local function setup_status_command()
     table.insert(lines, ("  colors_name      = %s"):format(tostring(vim.g.colors_name)))
     table.insert(lines, ("  is_aether_active = %s"):format(tostring(is_aether_active())))
     table.insert(lines, ("  uv backend       = %s"):format(uv == vim.uv and "vim.uv" or "vim.loop"))
-    for _, path in ipairs(OMARCHY_THEME_PATHS) do
+    for _, path in ipairs(SIGMAOS_THEME_PATHS) do
       table.insert(
         lines,
-        ("  omarchy target   = %s (%s)"):format(tostring(get_colorscheme_from_file(path)), path)
+        ("  sigmaos target   = %s (%s)"):format(tostring(get_colorscheme_from_file(path)), path)
       )
     end
 
@@ -685,8 +685,8 @@ local function setup_status_command()
     for parent in pairs(group_paths_by_parent(EXTERNAL_THEME_PATHS)) do
       describe(parent, "dir")
     end
-    for omarchy_dir in pairs(group_omarchy_symlink_anchors(EXTERNAL_THEME_PATHS)) do
-      describe(omarchy_dir, "anchor")
+    for sigmaos_dir in pairs(group_sigmaos_symlink_anchors(EXTERNAL_THEME_PATHS)) do
+      describe(sigmaos_dir, "anchor")
     end
 
     vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO)
