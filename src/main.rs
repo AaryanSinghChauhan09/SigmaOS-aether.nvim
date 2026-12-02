@@ -93,7 +93,10 @@ fn main() {
             }
             "list-plugins" => {
                 for p in mgr.list_plugins() {
-                    println!("{} — {} — {} — {} — {:?} — {:?}", p.id, p.name, p.repository, p.branch, p.source, p.load_type);
+                    println!(
+                        "{} — {} — {} — {} — {:?} — {:?}",
+                        p.id, p.name, p.repository, p.branch, p.source, p.load_type
+                    );
                 }
                 println!("count: {}", mgr.plugin_count());
             }
@@ -122,19 +125,28 @@ fn main() {
             }
             "list-themes" => {
                 for t in mgr.list_themes() {
-                    println!("{} — {} — bg={} fg={}", t.id, t.name, t.background, t.foreground);
+                    println!(
+                        "{} — {} — bg={} fg={}",
+                        t.id, t.name, t.background, t.foreground
+                    );
                 }
                 println!("count: {}", mgr.theme_count());
             }
             "add-install-event" => {
                 if args.len() != 4 {
-                    return Err("usage: sigmaos-aether-nvim add-install-event <id> <plugin_id> <action>".into());
+                    return Err(
+                        "usage: sigmaos-aether-nvim add-install-event <id> <plugin_id> <action>"
+                            .into(),
+                    );
                 }
                 let event = InstallEvent {
                     id: args[1].clone(),
                     plugin_id: args[2].clone(),
                     action: args[3].clone(),
-                    timestamp: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs(),
+                    timestamp: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap()
+                        .as_secs(),
                 };
                 mgr.add_install_event(event);
                 save(&mgr)?;
@@ -142,7 +154,10 @@ fn main() {
             }
             "list-install-events" => {
                 for e in mgr.list_install_events() {
-                    println!("{} — plugin={} — {} — {}", e.id, e.plugin_id, e.action, e.timestamp);
+                    println!(
+                        "{} — plugin={} — {} — {}",
+                        e.id, e.plugin_id, e.action, e.timestamp
+                    );
                 }
             }
             "path" => {
