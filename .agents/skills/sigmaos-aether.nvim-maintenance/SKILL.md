@@ -1,6 +1,6 @@
 ---
 name: sigmaos-aether.nvim-maintenance
-description: Maintain SigmaOS-aether.nvim (system): Neovim aether plugin for SigmaOS
+description: "Maintain SigmaOS-aether.nvim (system): Neovim aether plugin for SigmaOS"
 ---
 
 # SigmaOS-aether.nvim Maintenance & Parity Skill
