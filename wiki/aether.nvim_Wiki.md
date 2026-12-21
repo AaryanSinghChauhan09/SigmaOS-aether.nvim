@@ -6,7 +6,7 @@ Neovim aether plugin for SigmaOS
 
 SigmaOS-aether.nvim is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `component`
+**Provides:** `sigmaos-aether-nvim`, `sigmaos-aether.nvim`
 
 **Depends on:** `SigmaOS-system`
 
