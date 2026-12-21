@@ -1,7 +1,5 @@
 # SigmaOS aether.nvim
 
-> Forked from SigmaOS/aether.nvim (MIT). See `SIGMAOS_FORK.md`.
-
 A dark Neovim colorscheme with WCAG accessible contrast ratios, direct color injection, and broad plugin support.
 
 > **Branch note:** This is the `v3` branch. Use `branch = "v3"` in your plugin manager.
