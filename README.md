@@ -369,7 +369,7 @@ Related SigmaOS **sigmaos** repositories:
 - [SigmaOS-aether](https://github.com/AaryanSinghChauhan09/SigmaOS-aether) — SigmaOS-aether
 - [SigmaOS-amiga-screensaver](https://github.com/AaryanSinghChauhan09/SigmaOS-amiga-screensaver) — SigmaOS-amiga-screensaver
 - [SigmaOS-app-env](https://github.com/AaryanSinghChauhan09/SigmaOS-app-env) — SigmaOS-app-env
-- [SigmaOS-archs](https://github.com/AaryanSinghChauhan09/SigmaOS-archs) — SigmaOS-archs
+- [SigmaOS-archs](https://github.com/AaryanSinghChauhan09/SigmaOS-arch) — SigmaOS-archs
 - [SigmaOS-audio-tuner](https://github.com/AaryanSinghChauhan09/SigmaOS-audio-tuner) — SigmaOS-audio-tuner
 
 ## SigmaOS Component CLI
