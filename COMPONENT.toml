@@ -7,7 +7,7 @@ description = "Neovim aether plugin for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-aether-nvim", "sigmaos-aether.nvim"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
