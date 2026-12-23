@@ -349,7 +349,7 @@ Core support is always loaded for LSP diagnostics, Treesitter, Markdown, and Git
 
 ## License
 
-MIT
+GPL-3.0-or-later
 
 ## Author
 
