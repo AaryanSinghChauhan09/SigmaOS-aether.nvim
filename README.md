@@ -387,3 +387,7 @@ sigmaos-aether-nvim --help    # init | link <path> [name] | unlink <name> | list
 
 See `COMPONENT.toml` and `tools-sigmaos.sh` for component metadata and
 interconnect helpers.
+
+## Depends on
+
+- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
