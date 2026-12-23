@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-aether.nvim` code, tests, manifests, 
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | "component" |
+| **Provides** | "sigmaos-aether-nvim", "sigmaos-aether.nvim" |
 | **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
