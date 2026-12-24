@@ -374,7 +374,7 @@ Related SigmaOS **sigmaos** repositories:
 - [SigmaOS-amiga-screensaver](https://github.com/AaryanSinghChauhan09/SigmaOS-amiga-screensaver) — Amiga demo screensaver component — plays packaged FS-UAE demo disks under /usr/share when selected in Appearance > Branding > Screensaver
 - [SigmaOS-app-env](https://github.com/AaryanSinghChauhan09/SigmaOS-app-env) — Application runtime environment manager — sandboxed app profiles (env vars, filesystem mounts, network access, resource hints) that generate launch commands
 - [SigmaOS-arch](https://github.com/AaryanSinghChauhan09/SigmaOS-arch) — arch(1)-compatible machine hardware name printer
-- [SigmaOS-audio-tuner](https://github.com/AaryanSinghChauhan09/SigmaOS-audio-tuner) — Audio control for SigmaOS — pactl/wpctl-style CLI over PipeWire/PulseAudio: sink/source listing, volume, mute, default-device routing, server info
+- [SigmaOS-audio-tuner](https://github.com/AaryanSinghChauhan09/SigmaOS-audio-tuner) — Audio tuner - audio equalizer and preset management
 ## SigmaOS Component CLI
 
 This repository also ships a Rust component (`src/`) that manages the
